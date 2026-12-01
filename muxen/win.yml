@@ -1,7 +1,7 @@
 # /home/afallows/.config/tmuxinator/trn-win.yml
 
 name: win-trin
-root: /mnt/c/Users/Andrew Fallows/starcap/
+root: /mnt/c/Users/Owner/starcap-repos/
 
 windows:
   - code:

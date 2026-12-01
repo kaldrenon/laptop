@@ -1,0 +1,1 @@
+@start /b wsl --exec dbus-launch true
