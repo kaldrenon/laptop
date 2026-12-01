@@ -37,6 +37,7 @@ ncurses-base
 ncurses-bin
 neovim
 net-tools
+openssh-server
 openssl
 pipx
 postgresql
