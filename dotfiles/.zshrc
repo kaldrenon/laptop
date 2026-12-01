@@ -338,24 +338,7 @@ autoload -Uz compinit
 compinit
 # End of lines added by compinstall
 
-
-if [ ! -f $HOME/.ssh/kaldrenon_key ]; then
-  /usr/bin/keychain -q --nogui $HOME/.ssh/kaldrenon_key
-fi
-
-if [ ! -f $HOME/.ssh/kaldrenon_key ]; then
-  /usr/bin/keychain -q --nogui $HOME/.ssh/afallows_key
-fi
-
-source $HOME/.keychain/$HOST-sh
-
-#. "$HOME/.atuin/bin/env"
-
-#eval "$(atuin init zsh)"
-
-# SSH Agent should be running, once
-eval $(ssh-agent -s)
-ssh-add -q ~/.ssh/*_key
+eval `keychain --eval --agents ssh ~/.ssh/kaldrenon_key ~/.ssh/afallows_key`
 
 ######
 # Starcap - dotnet dev
@@ -368,7 +351,6 @@ alias dnt="dotnet test"
 alias dnw="dotnet watch --non-interactive"
 alias starcap="cd /mnt/c/Users/Andrew\ Fallows/starcap/"
 alias trt="$HOME/code/trinity/test/scripts/test.sh"
-
 
 #
 # PATH
@@ -408,5 +390,3 @@ eval "$(starship init zsh)"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
-
-. "$HOME/.local/bin/env"
